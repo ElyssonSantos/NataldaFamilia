@@ -30,7 +30,8 @@ export function StickyMobileBar({ visible, onUnconfiguredClick }: StickyMobileBa
           id="sticky-mobile-buy-button"
           label="GARANTIR MEU KIT"
           pulse={false}
-          className="flex-1 min-h-[48px] px-4 py-2.5 text-[0.9rem]"
+          compact
+          className="flex-1"
           onUnconfiguredClick={onUnconfiguredClick}
         />
       </div>

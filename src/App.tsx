@@ -185,23 +185,6 @@ export function App() {
 
   return (
     <div className="min-h-svh bg-[#032719] text-[#FFF1D2]">
-      {isDev && !checkoutResolution.isConfigured && (
-        <div
-          role="status"
-          className="border-b border-[#FFC94A]/40 bg-[#02170E] px-4 py-2 text-center text-[0.875rem] font-semibold text-[#FFC94A]"
-        >
-          Link do checkout ainda não configurado: preencha{' '}
-          <code className="rounded bg-[#063B23] px-1.5 py-0.5 font-mono text-[0.8125rem] text-[#FFF1D2]">
-            checkoutUrl
-          </code>{' '}
-          em{' '}
-          <code className="rounded bg-[#063B23] px-1.5 py-0.5 font-mono text-[0.8125rem] text-[#FFF1D2]">
-            src/config/offer.ts
-          </code>{' '}
-          ou <code className="font-mono text-[#FFF1D2]">VITE_CAKTO_CHECKOUT_URL</code>.
-        </div>
-      )}
-
       <main>
         {/* 1. Hero */}
         <HeroSection

@@ -12,7 +12,7 @@ import {
 
 describe('Integridade comercial e textual da página', () => {
   it('mantém checkout da Cakto configurado e inicia sem depoimentos inventados', () => {
-    expect(offerConfig.checkoutUrl).toBe('https://pay.cakto.com.br/fjh4kgc_1462544');
+    expect(offerConfig.checkoutUrl).toBe('https://pay.cakto.com.br/fjh4kgc_1462830');
     expect(offerConfig.testimonials).toEqual([]);
     expect(offerConfig.price.formatted).toBe('R$ 19,90');
     expect(offerConfig.price.paymentType).toBe('Pagamento único');

@@ -7,6 +7,7 @@ interface BuyButtonProps {
   label: string;
   fullWidth?: boolean;
   pulse?: boolean;
+  compact?: boolean;
   className?: string;
   buttonRef?: React.Ref<HTMLAnchorElement & HTMLButtonElement>;
   onUnconfiguredClick?: () => void;
@@ -17,6 +18,7 @@ export function BuyButton({
   label,
   fullWidth = false,
   pulse = true,
+  compact = false,
   className = '',
   buttonRef,
   onUnconfiguredClick,
@@ -25,8 +27,13 @@ export function BuyButton({
   const search = typeof window !== 'undefined' ? window.location.search : '';
   const { isConfigured, href } = buildCheckoutHref(offerConfig.checkoutUrl, search);
 
+  const sizeClasses = compact
+    ? 'min-h-[44px] gap-1.5 rounded-xl px-3.5 py-2 text-[0.8125rem] whitespace-nowrap'
+    : 'min-h-[52px] gap-2.5 rounded-2xl px-6 py-3.5 text-[0.95rem] sm:text-[1rem]';
+
   const sharedClasses = [
-    'push-buy-btn no-select-control inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-center text-[0.95rem] font-extrabold tracking-[0.02em] uppercase tabular-nums sm:text-[1rem]',
+    'push-buy-btn no-select-control inline-flex items-center justify-center text-center font-extrabold tracking-[0.02em] uppercase tabular-nums',
+    sizeClasses,
     pulse ? 'push-buy-btn-pulse' : '',
     fullWidth ? 'w-full' : 'w-full sm:w-auto',
     className,
