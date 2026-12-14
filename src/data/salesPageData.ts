@@ -34,27 +34,28 @@ export interface FaqEntry {
 export const HERO_COPY = {
   subheadline:
     'Reúna a família, dê boas risadas e transforme a noite de Natal em uma lembrança inesquecível com mais de 90 jogos para imprimir e 5 jogos digitais para jogar no celular ou na TV.',
-  priceHighlight: 'Por apenas R$ 19,90',
+  priceHighlight: 'Por apenas R$ 19,90 no total',
   ctaLabel: 'QUERO GARANTIR MEU KIT DE NATAL',
   secondaryLabel: 'Ver os jogos',
-  microcopy: 'Pagamento único • Receba pelo WhatsApp e e-mail',
+  microcopy:
+    'Pagamento único • Receba por e-mail após a confirmação • Garantia de 7 dias',
 };
 
 export const PRINTED_GAMES_COPY = {
   subtitle: 'Escolha seus jogos favoritos, imprima e deixe a diversão começar.',
   description:
-    'Cartelas de Bingo Natalino, Adivinhe o Filme, Memória de Natal, Desafio de Um Minuto e dezenas de brincadeiras ilustradas prontas para colocar na mesa e divertir crianças, pais e avós.',
+    'Bingo Natalino com 12 cartelas e fichas de sorteio, Adivinhe o Filme, Memória de Natal com 12 pares, Desafio de Um Minuto, Quiz de Natal impresso e dezenas de brincadeiras ilustradas prontas para colocar na mesa e divertir crianças, pais e avós.',
   ctaLabel: 'QUERO ESSAS BRINCADEIRAS',
 };
 
 export const PRINTED_GAME_PREVIEWS: MediaAsset[] = [
   {
     src: '/natal-da-familia/bingo.webp',
-    alt: 'Cartela do Bingo Natalino ilustrada para imprimir e marcar na mesa da ceia.',
+    alt: 'Cartela 01 do Bingo Natalino ilustrada para imprimir e marcar na mesa da ceia.',
     width: 740,
     height: 1047,
     title: 'Bingo Natalino',
-    subtitle: 'Cartelas ilustradas para marcar junto com a família',
+    subtitle: '12 cartelas ilustradas + 24 fichas de sorteio para recortar',
   },
   {
     src: '/natal-da-familia/filme-pelos-emojis.webp',
@@ -66,11 +67,11 @@ export const PRINTED_GAME_PREVIEWS: MediaAsset[] = [
   },
   {
     src: '/natal-da-familia/memoria.webp',
-    alt: 'Jogo Memória de Natal com cartas ilustradas para recortar e virar na mesa.',
+    alt: 'Jogo Memória de Natal com 12 pares de cartas ilustradas para recortar e virar na mesa.',
     width: 740,
     height: 1047,
     title: 'Memória de Natal',
-    subtitle: 'Pares natalinos para recortar e disputar em família',
+    subtitle: '12 pares (24 cartas) para recortar e disputar em família',
   },
   {
     src: '/natal-da-familia/desafio-de-um-minuto.webp',
@@ -153,39 +154,47 @@ export const DIGITAL_GAMES_LIST = [
   { name: 'Adivinhe o Filme', detail: 'Disputa animada para acertar os filmes pelos emojis' },
   { name: 'Duelo de Memória', detail: 'Encontre os pares e marque pontos na rodada' },
   { name: 'Desafio de Um Minuto', detail: 'Provas rápidas com contagem regressiva de 60s' },
-  { name: 'Bingo Natalino', detail: 'Sorteador digital pronto para acompanhar as cartelas' },
+  {
+    name: 'Bingo Natalino',
+    detail: 'Sorteador digital com os 24 símbolos das 12 cartelas impressas',
+  },
 ];
 
 export const DIGITAL_GAMES_COPY = {
   explanation:
-    'Você abre direto no celular e também pode espelhar a tela na televisão da sala para toda a família jogar junta no modo de apresentação.',
+    'Na pasta que chega por e-mail vai o PDF de acesso com o QR Code dos jogos digitais: aponte a câmera do celular, abra direto no aparelho e, se quiser, espelhe a tela na televisão da sala para toda a família jogar junta no modo de apresentação.',
   ctaLabel: 'QUERO JOGAR COM A FAMÍLIA',
 };
 
 export const FINAL_OFFER_ITEMS = [
-  'Mais de 90 jogos para imprimir',
-  '5 jogos digitais para celular e TV',
+  'Mais de 90 jogos para imprimir em A4',
+  'Bingo com 12 cartelas + 24 fichas de sorteio',
+  '5 jogos digitais pra TV pelo QR Code',
   '40 desenhos para colorir',
-  '24 acessórios para fotos',
-  'Acesso digital',
-  'Pagamento único',
+  'Cabine de fotos: 24 peças (16 plaquinhas + 8 acessórios)',
+  'Entrega por e-mail após a confirmação do pagamento',
+  'Pagamento único, sem mensalidade',
+  'Garantia de 7 dias',
 ];
 
 export const HOW_TO_RECEIVE_STEPS: HowToReceiveStep[] = [
   {
     step: '01',
     title: 'Garanta seu kit',
-    description: 'Faça sua compra com pagamento único.',
+    description:
+      'Faça sua compra com pagamento único: R$ 19,90 no total no checkout.',
   },
   {
     step: '02',
-    title: 'Receba seu acesso',
-    description: 'Após a confirmação, o material chega pelo WhatsApp e e-mail.',
+    title: 'Receba por e-mail',
+    description:
+      'Assim que o pagamento for confirmado, você recebe por e-mail o link da pasta com todos os PDFs do kit.',
   },
   {
     step: '03',
     title: 'Comece a diversão',
-    description: 'Imprima seus jogos favoritos ou abra os jogos digitais.',
+    description:
+      'Imprima seus jogos favoritos ou abra o PDF de acesso, escaneie o QR Code e jogue os 5 jogos digitais no celular ou na TV.',
   },
 ];
 
@@ -194,7 +203,13 @@ export const FAQ_ITEMS: FaqEntry[] = [
     id: 'faq-recebimento',
     question: 'Como recebo o Natal da Família Completo?',
     answer:
-      'A entrega é 100% digital. Assim que a compra de R$ 19,90 for confirmada, o acesso completo chega pelo WhatsApp e também pelo e-mail cadastrado.',
+      'A entrega é 100% digital e chega por e-mail. Assim que o pagamento for confirmado, você recebe no e-mail cadastrado o link da pasta com todos os PDFs do kit (jogos para imprimir, desenhos, plaquinhas e o PDF de acesso aos jogos digitais com o QR Code). Confira também a caixa de spam/promoções.',
+  },
+  {
+    id: 'faq-o-que-vem',
+    question: 'O que vem exatamente no kit?',
+    answer:
+      'São mais de 90 jogos para imprimir em A4 (97 arquivos de jogos, incluindo o Bingo Natalino com 12 cartelas e 24 fichas de sorteio, a Memória de Natal com 12 pares/24 cartas, o Quiz de Natal impresso e o Desafio de Um Minuto), os 5 jogos digitais para celular e TV acessados pelo QR Code, 40 desenhos para colorir e a cabine de fotos com 24 peças (16 plaquinhas com frases + 8 acessórios para posar). Só Bingo e Memória já somam 60 peças para recortar: 12 cartelas, 24 fichas de sorteio e 24 cartas da memória.',
   },
   {
     id: 'faq-impressao',
@@ -206,7 +221,7 @@ export const FAQ_ITEMS: FaqEntry[] = [
     id: 'faq-celular-tv',
     question: 'Como funcionam os 5 jogos digitais no celular e na TV?',
     answer:
-      'Você abre os jogos direto no celular e, se quiser jogar com todo mundo olhando para a tela grande da sala, basta espelhar o aparelho na televisão usando o modo de apresentação.',
+      'Na pasta entregue por e-mail vai um PDF de acesso com o QR Code dos jogos digitais. Aponte a câmera do celular para o QR Code (impresso ou na tela), abra os jogos direto no aparelho e, se quiser jogar com todo mundo olhando para a tela grande da sala, espelhe o celular na televisão usando o modo de apresentação — sem baixar nada na televisão.',
   },
   {
     id: 'faq-idades',
@@ -218,6 +233,12 @@ export const FAQ_ITEMS: FaqEntry[] = [
     id: 'faq-recorrencia',
     question: 'Tem mensalidade ou cobrança repetida?',
     answer:
-      'Não. Você paga apenas R$ 19,90 uma única vez e recebe acesso digital ao kit completo, sem assinatura nem taxas extras.',
+      'Não. É pagamento único: o total no checkout é R$ 19,90 (R$ 18,91 do kit + R$ 0,99 de taxa de serviço da plataforma, já incluída nesse total). Sem assinatura, sem mensalidade e sem cobrança repetida.',
+  },
+  {
+    id: 'faq-garantia',
+    question: 'E se não for para a minha família? Tem garantia?',
+    answer:
+      'Sim. Você tem garantia de 7 dias: se o kit não for para a sua família, peça o reembolso em até 7 dias após a compra, pelo canal indicado no e-mail de confirmação.',
   },
 ];

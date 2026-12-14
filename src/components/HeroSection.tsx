@@ -72,8 +72,7 @@ export function HeroSection({
               </div>
 
               <p className="text-[1rem] font-semibold text-[#FFE7A3]">
-                Pagamento único • Receba pelo WhatsApp e{' '}
-                <span className="whitespace-nowrap">e-mail</span>
+                {HERO_COPY.microcopy}
               </p>
             </div>
           </div>

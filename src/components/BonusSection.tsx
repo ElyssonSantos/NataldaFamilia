@@ -22,7 +22,7 @@ export function BonusSection({ onOpenLightbox }: BonusSectionProps) {
       src: '/natal-da-familia/cabine-plaquinhas.webp',
       alt: 'Folha com plaquinhas natalinas da cabine de fotos para imprimir e recortar.',
       title: 'Plaquinhas da Cabine de Fotos',
-      caption: '24 acessórios e plaquinhas divertidas para fotos em família',
+      caption: '24 peças para fotos: 16 plaquinhas com frases + 8 acessórios',
       width: 740,
       height: 524,
     },

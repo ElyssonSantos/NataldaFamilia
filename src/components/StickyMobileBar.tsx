@@ -19,7 +19,7 @@ export function StickyMobileBar({ visible, onUnconfiguredClick }: StickyMobileBa
       <div className="mx-auto flex max-w-md items-center justify-between gap-3">
         <div className="min-w-0 shrink-0">
           <span className="block text-[0.75rem] font-bold uppercase tracking-wide text-[#FFF1D2]/85">
-            {offerConfig.price.paymentType}
+            {offerConfig.price.paymentType} • total
           </span>
           <span className="font-['Baloo_2'] block text-[1.35rem] leading-none font-extrabold text-[#FFC94A] tabular-nums">
             {offerConfig.price.formatted}

@@ -84,12 +84,16 @@ export function FinalOfferSection({
 
                 <div className="mt-6 rounded-2xl border-2 border-[#FFC94A]/55 bg-[#021A10]/85 p-5 text-center sm:p-6">
                   <span className="block text-[0.9375rem] font-bold uppercase tracking-wider text-[#FFE59E]">
-                    Pagamento único • Kit completo
+                    Pagamento único • Kit completo • Total no checkout
                   </span>
 
                   <div className="font-['Baloo_2'] mt-1 text-[3rem] leading-none font-extrabold text-[#FFC94A] tabular-nums sm:text-[3.5rem]">
                     {offerConfig.price.formatted}
                   </div>
+
+                  <p className="mt-1.5 text-[0.9375rem] font-medium text-[#FFF1D2]/85">
+                    {offerConfig.price.totalNote}
+                  </p>
 
                   <div className="mt-5">
                     <BuyButton
@@ -102,7 +106,12 @@ export function FinalOfferSection({
                   </div>
 
                   <p className="mt-3 text-[1rem] font-medium text-[#FFF1D2]/90">
-                    Receba pelo WhatsApp e e-mail após a confirmação do pagamento.
+                    Receba por e-mail após a confirmação do pagamento.
+                  </p>
+
+                  <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#FFC94A]/45 bg-[#032719]/80 px-3.5 py-1.5 text-[0.9375rem] font-bold text-[#FFE7A3]">
+                    Garantia de {offerConfig.guaranteeDays} dias — reembolso se
+                    não for para a sua família
                   </p>
                 </div>
               </div>

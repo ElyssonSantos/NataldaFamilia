@@ -12,7 +12,8 @@ export function Footer() {
             {offerConfig.productName}
           </p>
           <p className="mt-1 text-[1rem] text-[#FFF1D2]/85">
-            Entrega digital • Acesso enviado pelo WhatsApp e e-mail após a confirmação do pagamento.
+            Entrega digital por e-mail após a confirmação do pagamento •
+            Garantia de {offerConfig.guaranteeDays} dias.
           </p>
         </div>
 
