@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ==========================================================================
+   Identidade Visual Natal da Família + Fundamentos Emil Design Eng / Mobile-Native
+   ========================================================================== */
+
+:root {
+  /* Cores extraídas das capas e artes reais do produto */
+  --pine-950: #071e14;
+  --pine-900: #0b2b1d;
+  --pine-800: #113b28;
+  --pine-700: #1a4d36;
+  --mint-100: #ebf2e7;
+  --mint-200: #d9e7d5;
+  --cream-50: #fffdf8;
+  --cream-100: #faf4e4;
+  --cream-200: #efe4ca;
+  --crimson-600: #9e1d24;
+  --crimson-700: #7f141a;
+  --gold-300: #f3d792;
+  --gold-400: #dfb457;
+  --gold-500: #c39030;
+  --ink-900: #10241a;
+  --ink-700: #2b4537;
+
+  /* Curvas de movimento (emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Fontes com métricas alinhadas */
+  --font-display: "Fraunces", "Fraunces Fallback", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, sans-serif;
+}
+
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Georgia");
+  size-adjust: 103%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans Fallback";
+  src: local("Arial"), local("Segoe UI");
+  size-adjust: 102%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--ink-900);
+    background-color: var(--cream-100);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--cream-100);
+    color: var(--ink-900);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    font-size: max(1rem, 16px);
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  .no-select-control {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold-400);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Estampas e texturas natalinas (referenciando Bingo & Cabine de Fotos)
+   ========================================================================== */
+
+.candy-cane-strip {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #9e1d24 0px,
+    #9e1d24 8px,
+    #faf4e4 8px,
+    #faf4e4 16px
+  );
+}
+
+.candy-cane-border {
+  padding: 5px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #9e1d24 0px,
+    #9e1d24 7px,
+    #faf4e4 7px,
+    #faf4e4 14px
+  );
+}
+
+.paper-card {
+  background-color: var(--cream-50);
+  box-shadow:
+    0 1px 2px rgba(11, 43, 29, 0.08),
+    0 12px 32px -12px rgba(11, 43, 29, 0.16);
+}
+
+.hero-surface {
+  background-color: var(--pine-900);
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(223, 180, 87, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 18% 85%, rgba(26, 77, 54, 0.72) 0%, transparent 55%),
+    linear-gradient(165deg, #092217 0%, #0e3423 58%, #0a2519 100%);
+}
+
+.mint-paper-section {
+  background-color: var(--mint-100);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(243, 215, 146, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(217, 231, 213, 0.85) 0%, transparent 55%);
+}
+
+/* ==========================================================================
+   Interações tátil-nativas e movimento respeitoso (Emil Design Eng)
+   ========================================================================== */
+
+.pressable {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-primary:hover {
+    background-color: #b7242c;
+    transform: translateY(-1px);
+  }
+
+  .cta-gold:hover {
+    background-color: #ecc66e;
+    transform: translateY(-1px);
+  }
+
+  .card-lift {
+    transition: transform 200ms var(--ease-out), border-color 180ms ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-2px);
+    border-color: rgba(11, 43, 29, 0.28);
+  }
+}
+
+/* Entrada sutil por scroll (GPU transform + opacity apenas) */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+.reveal-card[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal / Lightbox com saída mais rápida que a entrada */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.modal-backdrop[data-state="open"] {
+  opacity: 1;
+  transition-duration: 210ms;
+}
+
+.modal-panel {
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.modal-panel[data-state="open"] {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: 220ms;
+}
+
+/* Acordeão acessível com animação suave sem jumps bruscos */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-out);
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Barra fixa mobile — GPU transform/opacity apenas */
+.sticky-buy-bar {
+  transform: translateY(110%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    visibility 0s linear 220ms;
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.sticky-buy-bar[data-visible="true"] {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+/* Galeria horizontal com scroll-snap nativo */
+.snap-gallery {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.snap-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-slide {
+  scroll-snap-align: start;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-card {
+    transform: none;
+    transition: opacity 180ms ease;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal-card[data-visible="true"] {
+    transform: none;
+  }
+
+  .modal-panel {
+    transform: none;
+    transition: opacity 160ms ease;
+  }
+
+  .sticky-buy-bar {
+    transform: none;
+    transition: opacity 160ms ease;
+  }
+
+  .pressable:active {
+    transform: none;
+  }
+
+  .accordion-content {
+    transition: none;
+  }
+}
