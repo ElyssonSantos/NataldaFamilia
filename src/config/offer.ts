@@ -68,7 +68,7 @@ export const offerConfig: OfferConfig = {
   },
 
   // 1) COLE AQUI O LINK REAL DO CHECKOUT DA CAKTO:
-  checkoutUrl: '',
+  checkoutUrl: 'https://pay.cakto.com.br/fjh4kgc_1462544',
 
   // 2) CADASTRE AQUI OS PRINTS DE WHATSAPP AUTORIZADOS (OCULTE TELEFONES E DADOS PESSOAIS ANTES):
   testimonials: [],

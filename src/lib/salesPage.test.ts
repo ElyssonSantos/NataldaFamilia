@@ -8,8 +8,10 @@ import {
 } from '../data/salesPageData';
 
 describe('Integridade da oferta e copy', () => {
-  it('inicia sem checkoutUrl e sem depoimentos fictícios', () => {
-    expect(offerConfig.checkoutUrl).toBe('');
+  it('inicia com checkout da Cakto configurado e sem depoimentos fictícios', () => {
+    expect(offerConfig.checkoutUrl).toBe(
+      'https://pay.cakto.com.br/fjh4kgc_1462544',
+    );
     expect(offerConfig.testimonials).toEqual([]);
     expect(offerConfig.price.formatted).toBe('R$ 19,90');
     expect(offerConfig.price.paymentType).toBe('pagamento único');
