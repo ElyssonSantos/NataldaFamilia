@@ -66,7 +66,7 @@ export const offerConfig: OfferConfig = {
   // 1) LINK REAL DO CHECKOUT DA CAKTO (ou defina VITE_CAKTO_CHECKOUT_URL):
   checkoutUrl: envCheckoutUrl || 'https://pay.cakto.com.br/fjh4kgc_1462830',
 
-  // 2) OPCIONAL — ID DO META PIXEL (ou defina VITE_META_PIXEL_ID):
+  // 2) ID DO META PIXEL (ou defina VITE_META_PIXEL_ID):
   metaPixelId: envPixelId || '3640969116068673',
 
   // 3) CADASTRE AQUI OS PRINTS REAIS DE /public/images/depoimentos/:
