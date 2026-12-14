@@ -1,26 +1,37 @@
 export interface CheckoutResolution {
   isConfigured: boolean;
-  href: string;
+  href: string | null;
 }
 
-const CAMPAIGN_FALLBACK_KEYS = new Set([
+const TRACKED_CAMPAIGN_KEYS = new Set([
   'utm_source',
   'utm_medium',
   'utm_campaign',
   'utm_content',
   'utm_term',
+  'utm_id',
   'fbclid',
   'gclid',
   'ttclid',
   'src',
   'sck',
   'xcod',
+  'ref',
+  'subid',
 ]);
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+    dataLayer?: Record<string, unknown>[];
+  }
+}
+
 /**
- * Monta o destino final do checkout da Cakto preservando todos os parâmetros
- * já configurados no link base e anexando os parâmetros de campanha da visita
- * (UTMs e identificadores de anúncio) que ainda não existam no destino.
+ * Resolve a URL real do checkout da Cakto preservando todos os parâmetros
+ * já configurados no link base e anexando parâmetros de campanha/Meta da visita.
+ * Quando o link ainda não está configurado, retorna `href: null` para jamais
+ * redirecionar botões de compra a âncoras falsas como `#oferta-final`.
  */
 export function buildCheckoutHref(
   rawCheckoutUrl: string,
@@ -30,7 +41,7 @@ export function buildCheckoutHref(
   if (!trimmed) {
     return {
       isConfigured: false,
-      href: '#oferta-final',
+      href: null,
     };
   }
 
@@ -41,9 +52,11 @@ export function buildCheckoutHref(
 
   try {
     const targetUrl = new URL(normalizedUrl);
-    const visitParams = new URLSearchParams(currentSearch);
+    if (!targetUrl.hostname.includes('.')) {
+      return { isConfigured: false, href: null };
+    }
 
-    // Registra as chaves que já vieram no link configurado para nunca sobrescrevê-las.
+    const visitParams = new URLSearchParams(currentSearch);
     const predefinedKeys = new Set<string>();
     for (const key of targetUrl.searchParams.keys()) {
       predefinedKeys.add(key);
@@ -51,9 +64,10 @@ export function buildCheckoutHref(
 
     for (const [key, value] of visitParams.entries()) {
       if (!value) continue;
-      const isCampaignParam =
-        CAMPAIGN_FALLBACK_KEYS.has(key) || key.toLowerCase().startsWith('utm_');
-      if (!isCampaignParam) continue;
+      const lowerKey = key.toLowerCase();
+      const shouldPreserve =
+        TRACKED_CAMPAIGN_KEYS.has(lowerKey) || lowerKey.startsWith('utm_');
+      if (!shouldPreserve) continue;
       if (predefinedKeys.has(key)) continue;
       targetUrl.searchParams.append(key, value);
     }
@@ -65,7 +79,28 @@ export function buildCheckoutHref(
   } catch {
     return {
       isConfigured: false,
-      href: '#oferta-final',
+      href: null,
     };
+  }
+}
+
+export function trackInitiateCheckout(productName: string, amount: number) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.fbq?.('track', 'InitiateCheckout', {
+      content_name: productName,
+      currency: 'BRL',
+      value: amount,
+    });
+    window.dataLayer?.push({
+      event: 'begin_checkout',
+      ecommerce: {
+        currency: 'BRL',
+        value: amount,
+        items: [{ item_name: productName, price: amount, quantity: 1 }],
+      },
+    });
+  } catch {
+    // Nunca bloqueia o fluxo de compra caso bloqueadores de anúncios impeçam pixels
   }
 }

@@ -1,16 +1,15 @@
 export interface TestimonialItem {
   /**
-   * Caminho da imagem do print autorizado dentro de `public/`.
-   * Exemplo: '/depoimentos/print-01.webp'
+   * Caminho da imagem do print autorizado dentro de `public/images/depoimentos/`.
+   * Exemplo: '/images/depoimentos/print-01.webp'
    *
-   * IMPORTANTE: Antes de adicionar um print aqui, oculte ou borre
-   * telefones, nomes completos, fotos sensíveis e quaisquer dados pessoais.
-   * Nunca use imagens ilustrativas do kit (como cabine-familia.webp) como depoimento.
+   * IMPORTANTE: Oculte telefones, nomes completos, fotos sensíveis e quaisquer
+   * dados pessoais antes de publicar um print. Nunca use imagens ilustrativas do kit.
    */
   image: string;
   /** Descrição acessível da imagem para leitores de tela. */
   alt: string;
-  /** Legenda opcional exibida abaixo do print no carrossel e na ampliação. */
+  /** Legenda opcional exibida abaixo do print ou na ampliação. */
   caption?: string;
 }
 
@@ -27,53 +26,53 @@ export interface OfferConfig {
     paymentType: string;
   };
   /**
-   * Cole aqui o link real de checkout da Cakto quando estiver pronto.
-   * Exemplo: 'https://pay.cakto.com.br/SEU-CODIGO'
-   *
-   * Todos os botões de compra usam exatamente este campo e preservam
-   * automaticamente os parâmetros de campanha da visita (utm_source,
-   * utm_medium, utm_campaign, utm_content, utm_term, fbclid etc.)
-   * sem apagar parâmetros que você já tenha colocado no link da Cakto.
+   * URL real de checkout da Cakto (ou defina VITE_CAKTO_CHECKOUT_URL na Vercel).
+   * Todos os botões de compra usam exatamente essa configuração, preservam UTMs,
+   * parâmetros de campanha e rastreamento sem apagar parâmetros pré-existentes no link.
    */
   checkoutUrl: string;
   /**
-   * Cadastre aqui os prints de WhatsApp autorizados.
-   * Enquanto a lista estiver vazia ([]), a seção inteira de depoimentos
-   * permanece oculta na página.
-   *
-   * Exemplo:
-   * testimonials: [
-   *   {
-   *     image: '/depoimentos/print-01.webp',
-   *     alt: 'Mensagem no WhatsApp elogiando o Bingo de Natal em família',
-   *     caption: 'Família jogou o Bingo logo após a ceia',
-   *   },
-   * ],
+   * Opcional: ID do Meta Pixel caso deseje disparar PageView e InitiateCheckout
+   * automaticamente pelo app (ou mantenha vazio se o pixel já estiver no GTM/HTML).
+   */
+  metaPixelId: string;
+  /**
+   * Prints reais autorizados salvos em `/public/images/depoimentos/`.
+   * Enquanto estiver vazio (`[]`), a seção de depoimentos fica oculta na versão pública.
    */
   testimonials: TestimonialItem[];
-  /**
-   * Dados reais opcionais para o rodapé. Deixe vazio/omitido enquanto não
-   * houver canal oficial de suporte ou páginas legais publicadas.
-   */
   support?: OfferLink;
   legalLinks: OfferLink[];
 }
+
+const envCheckoutUrl =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_CAKTO_CHECKOUT_URL
+    ? String(import.meta.env.VITE_CAKTO_CHECKOUT_URL)
+    : '';
+
+const envPixelId =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_META_PIXEL_ID
+    ? String(import.meta.env.VITE_META_PIXEL_ID)
+    : '';
 
 export const offerConfig: OfferConfig = {
   productName: 'Natal da Família Completo',
   price: {
     formatted: 'R$ 19,90',
     amount: 19.9,
-    paymentType: 'pagamento único',
+    paymentType: 'Pagamento único',
   },
 
-  // 1) COLE AQUI O LINK REAL DO CHECKOUT DA CAKTO:
-  checkoutUrl: 'https://pay.cakto.com.br/fjh4kgc_1462544',
+  // 1) LINK REAL DO CHECKOUT DA CAKTO (ou defina VITE_CAKTO_CHECKOUT_URL):
+  checkoutUrl: envCheckoutUrl || 'https://pay.cakto.com.br/fjh4kgc_1462544',
 
-  // 2) CADASTRE AQUI OS PRINTS DE WHATSAPP AUTORIZADOS (OCULTE TELEFONES E DADOS PESSOAIS ANTES):
+  // 2) OPCIONAL — ID DO META PIXEL (ou defina VITE_META_PIXEL_ID):
+  metaPixelId: envPixelId || '',
+
+  // 3) CADASTRE AQUI OS PRINTS REAIS DE /public/images/depoimentos/:
   testimonials: [],
 
-  // 3) OPCIONAL — SÓ PREENCHA SE TIVER CANAIS E PÁGINAS REAIS PUBLICADAS:
+  // 4) OPCIONAL — SÓ PREENCHA COM CANAIS/PÁGINAS REAIS PUBLICADOS:
   support: undefined,
   legalLinks: [],
 };

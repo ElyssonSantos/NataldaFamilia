@@ -19,21 +19,7 @@ export interface VideoPreviewAsset {
   alt: string;
 }
 
-export interface KitBlock {
-  id: string;
-  badge: string;
-  title: string;
-  quantity: string;
-  description: string;
-  howItFits: string;
-  previewSrc: string;
-  previewAlt: string;
-  previewWidth: number;
-  previewHeight: number;
-  objectPosition?: string;
-}
-
-export interface HowItWorksStep {
+export interface HowToReceiveStep {
   step: string;
   title: string;
   description: string;
@@ -46,74 +32,80 @@ export interface FaqEntry {
 }
 
 export const HERO_COPY = {
-  eyebrow: 'Natal da Família Completo · Entrega digital',
-  title: 'Já sabe o que jogar na ceia?',
+  subheadline:
+    'Reúna a família, dê boas risadas e transforme a noite de Natal em uma lembrança inesquecível com mais de 90 jogos para imprimir e 5 jogos digitais para jogar no celular ou na TV.',
+  priceHighlight: 'Por apenas R$ 19,90',
+  ctaLabel: 'QUERO GARANTIR MEU KIT DE NATAL',
+  secondaryLabel: 'Ver os jogos',
+  microcopy: 'Pagamento único • Receba pelo WhatsApp e e-mail',
+};
+
+export const PRINTED_GAMES_COPY = {
+  subtitle: 'Escolha seus jogos favoritos, imprima e deixe a diversão começar.',
   description:
-    'Escolha uma brincadeira do Natal da Família, reúna todo mundo e comece a primeira rodada. Dá pra jogar com os PDFs impressos ou colocar o app na TV.',
-  ctaLabel: 'Comprar agora — R$ 19,90',
-  secondaryLabel: 'Ver o que vem no kit',
-  supportLine: 'Pagamento único · Entrega digital pelo WhatsApp',
+    'Cartelas de Bingo Natalino, Adivinhe o Filme, Memória de Natal, Desafio de Um Minuto e dezenas de brincadeiras ilustradas prontas para colocar na mesa e divertir crianças, pais e avós.',
+  ctaLabel: 'QUERO ESSAS BRINCADEIRAS',
 };
 
 export const PRINTED_GAME_PREVIEWS: MediaAsset[] = [
   {
     src: '/natal-da-familia/bingo.webp',
-    alt: 'Página real da Cartela 01 do Bingo Natalino para imprimir em A4, com 25 figuras natalinas e casa livre central.',
+    alt: 'Cartela do Bingo Natalino ilustrada para imprimir e marcar na mesa da ceia.',
     width: 740,
     height: 1047,
     title: 'Bingo Natalino',
-    subtitle: 'Cartela ilustrada A4 pronta para marcar na mesa',
+    subtitle: 'Cartelas ilustradas para marcar junto com a família',
   },
   {
     src: '/natal-da-familia/filme-pelos-emojis.webp',
-    alt: 'Página real de Adivinhe o Filme pelos Emojis em A4, com 12 sequências numeradas para responder em equipe.',
+    alt: 'Folha do jogo Adivinhe o Filme com sequências de emojis natalinos.',
     width: 740,
     height: 1047,
     title: 'Adivinhe o Filme',
-    subtitle: '12 trios de emojis para decifrar em família',
+    subtitle: 'Desafios com emojis para adivinhar clássicos do cinema',
   },
   {
     src: '/natal-da-familia/memoria.webp',
-    alt: 'Página real do jogo Memória de Natal em A4, com 12 pares escondidos de figuras natalinas para recortar.',
+    alt: 'Jogo Memória de Natal com cartas ilustradas para recortar e virar na mesa.',
     width: 740,
     height: 1047,
     title: 'Memória de Natal',
-    subtitle: '12 pares ilustrados para recortar e virar na mesa',
+    subtitle: 'Pares natalinos para recortar e disputar em família',
   },
   {
     src: '/natal-da-familia/desafio-de-um-minuto.webp',
-    alt: 'Página real do Desafio de Um Minuto em A4, com lista de 10 provas rápidas de 60 segundos no relógio.',
+    alt: 'Folha do Desafio de Um Minuto com 10 provas rápidas para tentar em 60 segundos.',
     width: 740,
     height: 1047,
     title: 'Desafio de Um Minuto',
-    subtitle: '10 provas rápidas para tentar em 60 segundos',
+    subtitle: 'Provas divertidas contra o relógio para animar a sala',
   },
 ];
 
 export const COLORING_PREVIEWS: MediaAsset[] = [
   {
     src: '/natal-da-familia/colorir-papai-noel.webp',
-    alt: 'Página 01 de 40 do caderno para colorir: Papai Noel e seu saco de presentes.',
+    alt: 'Desenho para colorir do Papai Noel com seu saco de presentes.',
     width: 740,
     height: 1047,
-    title: 'Papai Noel e seu saco',
-    subtitle: 'Página 01 de 40 · Traço limpo A4',
+    title: 'Papai Noel',
+    subtitle: 'Ilustração natalina para colorir',
   },
   {
     src: '/natal-da-familia/colorir-rena.webp',
-    alt: 'Página 02 de 40 do caderno para colorir: Rena de laço.',
+    alt: 'Desenho para colorir da rena com laço de Natal.',
     width: 740,
     height: 1047,
     title: 'Rena de laço',
-    subtitle: 'Página 02 de 40 · Personagens de Natal',
+    subtitle: 'Personagens de Natal para pintar',
   },
   {
     src: '/natal-da-familia/colorir-casinha.webp',
-    alt: 'Página 21 de 40 do caderno para colorir: Casinha de biscoito.',
+    alt: 'Desenho para colorir da casinha de biscoito natalina.',
     width: 740,
     height: 1047,
     title: 'Casinha de biscoito',
-    subtitle: 'Página 21 de 40 · Gostosuras da ceia',
+    subtitle: 'Desenhos divertidos para todas as idades',
   },
 ];
 
@@ -124,11 +116,11 @@ export const VIDEO_DEMOS: Record<'app' | 'printed' | 'coloring', VideoPreviewAss
     posterSrc: '/natal-da-familia/previa-app-poster.webp',
     width: 540,
     height: 1050,
-    title: 'Gravação real do app dos 5 minigames',
+    title: 'Os 5 jogos digitais em ação',
     description:
-      'Veja o Quiz da Ceia com cronômetro de 30s, placar entre equipes e os 5 minigames digitais no celular — ou jogue na TV com o modo de apresentação.',
-    durationHint: 'Toque para assistir',
-    alt: 'Prévia do aplicativo Natal da Família mostrando o Quiz da Ceia, cronômetro e os 5 minigames digitais.',
+      'Veja o Quiz da Ceia com cronômetro, placar de equipes e os 5 jogos digitais no celular ou na TV.',
+    durationHint: 'Ver app',
+    alt: 'Prévia do aplicativo Natal da Família com o Quiz da Ceia, cronômetro e os 5 jogos digitais.',
   },
   printed: {
     id: 'video-printed',
@@ -136,11 +128,11 @@ export const VIDEO_DEMOS: Record<'app' | 'printed' | 'coloring', VideoPreviewAss
     posterSrc: '/natal-da-familia/bingo.webp',
     width: 540,
     height: 960,
-    title: 'Folheando os PDFs em A4',
+    title: 'Veja os jogos por dentro',
     description:
-      'Rolagem pelas páginas reais de Bingo, Adivinhe o Filme, Memória de Natal e Desafio de Um Minuto.',
-    durationHint: 'Rolagem silenciosa',
-    alt: 'Prévia das folhas em A4 dos jogos de Natal para imprimir.',
+      'Dê uma olhada nas páginas ilustradas prontas para imprimir e levar direto para a mesa da ceia.',
+    durationHint: 'Ver jogos por dentro',
+    alt: 'Prévia em vídeo dos jogos de Natal para imprimir.',
   },
   coloring: {
     id: 'video-coloring',
@@ -148,108 +140,53 @@ export const VIDEO_DEMOS: Record<'app' | 'printed' | 'coloring', VideoPreviewAss
     posterSrc: '/natal-da-familia/colorir-papai-noel.webp',
     width: 540,
     height: 960,
-    title: 'Caderno de 40 desenhos para colorir',
+    title: '40 desenhos para colorir',
     description:
-      'Veja páginas variadas com traço grosso em A4: personagens, árvore de Natal, casinha de biscoito e cenas natalinas.',
-    durationHint: 'Rolagem silenciosa',
-    alt: 'Prévia do caderno de 40 desenhos de Natal para colorir.',
+      'Veja vários modelos de desenhos natalinos prontos para distrair as crianças com lápis de cor.',
+    durationHint: 'Ver desenhos',
+    alt: 'Prévia do caderno com 40 desenhos de Natal para colorir.',
   },
 };
 
-export const DIGITAL_MINIGAMES = [
-  'Quiz da Ceia com cronômetro e placar de equipes',
-  'Adivinhe o Filme em rodadas com pontuação',
-  'Duelo de Memória com 6 ou 12 pares',
-  'Desafio de Um Minuto com relógio de 60 segundos',
-  'Bingo Natalino digital com sorteio dos 30 símbolos',
+export const DIGITAL_GAMES_LIST = [
+  { name: 'Quiz da Ceia', detail: 'Perguntas divertidas com cronômetro e placar de equipes' },
+  { name: 'Adivinhe o Filme', detail: 'Disputa animada para acertar os filmes pelos emojis' },
+  { name: 'Duelo de Memória', detail: 'Encontre os pares e marque pontos na rodada' },
+  { name: 'Desafio de Um Minuto', detail: 'Provas rápidas com contagem regressiva de 60s' },
+  { name: 'Bingo Natalino', detail: 'Sorteador digital pronto para acompanhar as cartelas' },
 ];
 
-export const KIT_BLOCKS: KitBlock[] = [
-  {
-    id: 'jogos-impressos',
-    badge: 'Para a mesa',
-    title: 'Mais de 90 jogos de Natal para imprimir em A4',
-    quantity: '+90 jogos em PDF A4',
-    description:
-      'Cartelas de Bingo, Adivinhe o Filme pelos Emojis, Memória de Natal, Desafio de Um Minuto e vários outros jogos prontos para baixar e imprimir.',
-    howItFits:
-      'Cada família pode imprimir apenas as páginas escolhidas para puxar uma rodada rápida enquanto a mesa está reunida.',
-    previewSrc: '/natal-da-familia/filme-pelos-emojis.webp',
-    previewAlt: 'Prévia da folha A4 de Adivinhe o Filme pelos Emojis incluída nos jogos impressos.',
-    previewWidth: 740,
-    previewHeight: 1047,
-  },
-  {
-    id: 'minigames-digitais',
-    badge: 'Celular e TV',
-    title: '5 minigames digitais',
-    quantity: '5 minigames no app',
-    description:
-      'Quiz da Ceia, Adivinhe o Filme, Duelo de Memória, Desafio de Um Minuto e Bingo Natalino reunidos em um app leve com opção de jogar no celular.',
-    howItFits:
-      'Quer reunir a sala inteira olhando para a mesma tela? Jogue na TV com o modo de apresentação e divida a família em equipes.',
-    previewSrc: '/natal-da-familia/previa-app-poster.webp',
-    previewAlt: 'Tela real do Quiz da Ceia no aplicativo dos 5 minigames digitais.',
-    previewWidth: 540,
-    previewHeight: 1050,
-  },
-  {
-    id: 'desenhos-colorir',
-    badge: 'Entretenimento calmo',
-    title: '40 desenhos de Natal para colorir',
-    quantity: '40 páginas A4',
-    description:
-      'Ilustrações de traço limpo com Papai Noel, rena, boneco de neve, árvore, casinha de biscoito e cenas natalinas prontas para lápis de cor ou giz.',
-    howItFits:
-      'Perfeito para montar um cantinho com papel e lápis enquanto a ceia fica pronta ou depois da sobremesa.',
-    previewSrc: '/natal-da-familia/colorir-rena.webp',
-    previewAlt: 'Página de colorir da Rena de laço do caderno de 40 desenhos de Natal.',
-    previewWidth: 740,
-    previewHeight: 1047,
-  },
-  {
-    id: 'cabine-fotos',
-    badge: 'Recordação da noite',
-    title: 'Cabine de fotos com 24 peças recortáveis',
-    quantity: '24 peças em A4',
-    description:
-      'Folhas em A4 paisagem com plaquinhas de frases divertidas como “Só vim pela sobremesa”, “Fiscal da farofa” e “Pavê ou pra comer?”.',
-    howItFits:
-      'Basta imprimir em tamanho real, recortar no tracejado e prender em um canudo ou palito para registrar as fotos perto da árvore.',
-    previewSrc: '/natal-da-familia/cabine-plaquinhas.webp',
-    previewAlt: 'Folha A4 com plaquinhas natalinas recortáveis da cabine de fotos.',
-    previewWidth: 740,
-    previewHeight: 524,
-  },
-];
-
-export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
-  {
-    step: '1',
-    title: 'Compre na Cakto',
-    description:
-      'Finalize o pagamento único de R$ 19,90 direto no checkout seguro da Cakto, sem assinatura.',
-  },
-  {
-    step: '2',
-    title: 'Receba pelo WhatsApp',
-    description:
-      'Após a confirmação do pagamento, o acesso digital completo chega no seu WhatsApp para abrir quando quiser.',
-  },
-  {
-    step: '3',
-    title: 'Imprima o que escolher ou abra o app',
-    description:
-      'Imprima apenas os jogos e desenhos que desejar em A4 ou abra os 5 minigames digitais no celular e na TV.',
-  },
-];
+export const DIGITAL_GAMES_COPY = {
+  explanation:
+    'Você abre direto no celular e também pode espelhar a tela na televisão da sala para toda a família jogar junta no modo de apresentação.',
+  ctaLabel: 'QUERO JOGAR COM A FAMÍLIA',
+};
 
 export const FINAL_OFFER_ITEMS = [
-  'Mais de 90 jogos de Natal para imprimir em A4',
-  '5 minigames digitais (no celular e na TV com o modo de apresentação)',
-  '40 desenhos de Natal para colorir',
-  'Cabine de fotos com 24 peças recortáveis',
-  'Acesso enviado pelo WhatsApp após a confirmação do pagamento',
+  'Mais de 90 jogos para imprimir',
+  '5 jogos digitais para celular e TV',
+  '40 desenhos para colorir',
+  '24 acessórios para fotos',
+  'Acesso digital',
+  'Pagamento único',
+];
+
+export const HOW_TO_RECEIVE_STEPS: HowToReceiveStep[] = [
+  {
+    step: '01',
+    title: 'Garanta seu kit',
+    description: 'Faça sua compra com pagamento único.',
+  },
+  {
+    step: '02',
+    title: 'Receba seu acesso',
+    description: 'Após a confirmação, o material chega pelo WhatsApp e e-mail.',
+  },
+  {
+    step: '03',
+    title: 'Comece a diversão',
+    description: 'Imprima seus jogos favoritos ou abra os jogos digitais.',
+  },
 ];
 
 export const FAQ_ITEMS: FaqEntry[] = [
@@ -257,30 +194,30 @@ export const FAQ_ITEMS: FaqEntry[] = [
     id: 'faq-recebimento',
     question: 'Como recebo o Natal da Família Completo?',
     answer:
-      'A entrega é 100% digital. Assim que o pagamento de R$ 19,90 for confirmado na Cakto, o acesso ao material completo (PDFs em A4 e link dos minigames digitais) é enviado pelo WhatsApp.',
+      'A entrega é 100% digital. Assim que a compra de R$ 19,90 for confirmada, o acesso completo chega pelo WhatsApp e também pelo e-mail cadastrado.',
   },
   {
     id: 'faq-impressao',
     question: 'Preciso imprimir todas as páginas do material?',
     answer:
-      'Não. Você recebe os arquivos organizados em A4 e cada família pode imprimir apenas as páginas e brincadeiras que escolher usar na noite de Natal.',
+      'Não! Você escolhe e imprime somente os jogos, desenhos e plaquinhas que quiser usar na sua ceia, quantas cópias precisar.',
   },
   {
     id: 'faq-celular-tv',
-    question: 'Dá para jogar no celular ou na TV?',
+    question: 'Como funcionam os 5 jogos digitais no celular e na TV?',
     answer:
-      'Sim. Os 5 minigames digitais funcionam direto no celular e também contam com modo de apresentação para jogar na TV conectando ou espelhando a tela do aparelho — sem precisar instalar nenhum aplicativo na televisão.',
+      'Você abre os jogos direto no celular e, se quiser jogar com todo mundo olhando para a tela grande da sala, basta espelhar o aparelho na televisão usando o modo de apresentação.',
   },
   {
     id: 'faq-idades',
-    question: 'Serve para crianças e adultos juntos?',
+    question: 'Funciona para crianças e adultos juntos?',
     answer:
-      'Sim. O pacote junta jogos de mesa fáceis de entender, rodadas em equipe no Quiz e no Desafio de Um Minuto, 40 desenhos para colorir e plaquinhas de fotos para envolver crianças, jovens, pais e avós.',
+      'Sim! O kit mistura jogos de mesa fáceis, rodadas rápidas para equipes, 40 desenhos para colorir e cabine de fotos para crianças, pais, tios e avós participarem juntos.',
   },
   {
     id: 'faq-recorrencia',
-    question: 'Há alguma cobrança recorrente ou mensalidade?',
+    question: 'Tem mensalidade ou cobrança repetida?',
     answer:
-      'Não. O valor de R$ 19,90 corresponde a pagamento único pelo Natal da Família Completo, sem mensalidades nem cobranças adicionais.',
+      'Não. Você paga apenas R$ 19,90 uma única vez e recebe acesso digital ao kit completo, sem assinatura nem taxas extras.',
   },
 ];

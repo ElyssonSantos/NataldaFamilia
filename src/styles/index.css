@@ -2,52 +2,43 @@
 @import "./fonts.css";
 
 /* ==========================================================================
-   Identidade Visual Natal da Família + Fundamentos Emil Design Eng / Mobile-Native
+   Direção Artística Natal da Família — Referência "Balança do Noel"
    ========================================================================== */
 
 :root {
-  /* Cores extraídas das capas e artes reais do produto */
-  --pine-950: #071e14;
-  --pine-900: #0b2b1d;
-  --pine-800: #113b28;
-  --pine-700: #1a4d36;
-  --mint-100: #ebf2e7;
-  --mint-200: #d9e7d5;
-  --cream-50: #fffdf8;
-  --cream-100: #faf4e4;
-  --cream-200: #efe4ca;
-  --crimson-600: #9e1d24;
-  --crimson-700: #7f141a;
-  --gold-300: #f3d792;
-  --gold-400: #dfb457;
-  --gold-500: #c39030;
-  --ink-900: #10241a;
-  --ink-700: #2b4537;
+  --pine-green: #063b23;
+  --festive-green: #08722d;
+  --deep-pine: #032719;
+  --festive-red: #c51019;
+  --deep-red: #790a10;
+  --gold: #ffc94a;
+  --gold-dark: #bc760d;
+  --cream: #fff1d2;
+  --cream-soft: #fffaee;
 
-  /* Curvas de movimento (emil-design-eng) */
+  /* Curvas táteis (emil-design-eng) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Fontes com métricas alinhadas */
-  --font-display: "Fraunces", "Fraunces Fallback", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, sans-serif;
+  --font-display: "Baloo 2", "Baloo Fallback", "Trebuchet MS", sans-serif;
+  --font-script: "Berkshire Swash", Georgia, serif;
+  --font-sans: "Nunito Sans", "Nunito Fallback", system-ui, -apple-system, sans-serif;
 }
 
 @font-face {
-  font-family: "Fraunces Fallback";
-  src: local("Georgia");
-  size-adjust: 103%;
+  font-family: "Baloo Fallback";
+  src: local("Arial Rounded MT Bold"), local("Trebuchet MS"), local("Arial");
+  size-adjust: 101%;
   ascent-override: 96%;
   descent-override: 24%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Plus Jakarta Sans Fallback";
-  src: local("Arial"), local("Segoe UI");
-  size-adjust: 102%;
-  ascent-override: 96%;
+  font-family: "Nunito Fallback";
+  src: local("Segoe UI"), local("Arial");
+  size-adjust: 100%;
+  ascent-override: 98%;
   descent-override: 24%;
   line-gap-override: 0%;
 }
@@ -55,8 +46,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: var(--ink-900);
-    background-color: var(--cream-100);
+    color: var(--cream);
+    background-color: var(--deep-pine);
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
@@ -69,16 +60,14 @@
     min-height: 100svh;
     font-size: 16px;
     line-height: 1.6;
-    background-color: var(--cream-100);
-    color: var(--ink-900);
+    background-color: var(--deep-pine);
+    color: var(--cream);
     overflow-x: clip;
   }
 
   h1,
   h2,
-  h3,
-  .font-display {
-    font-family: var(--font-display);
+  h3 {
     text-wrap: balance;
   }
 
@@ -101,68 +90,231 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--gold-400);
-    outline-offset: 2px;
+    outline: 2.5px solid var(--gold);
+    outline-offset: 3px;
   }
 }
 
 /* ==========================================================================
-   Estampas e texturas natalinas (referenciando Bingo & Cabine de Fotos)
+   Cenários Natalinos Ricos (Texturas, Iluminação Quente, Vinhetas)
    ========================================================================== */
+
+.scene-pine-hero {
+  background-color: #032719;
+  background-image:
+    radial-gradient(circle at 72% 22%, rgba(255, 201, 74, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 18% 72%, rgba(8, 114, 45, 0.34) 0%, transparent 52%),
+    radial-gradient(circle at 50% 0%, rgba(197, 16, 25, 0.14) 0%, transparent 42%),
+    radial-gradient(rgba(255, 241, 210, 0.045) 1px, transparent 1px),
+    linear-gradient(172deg, #021c12 0%, #063b23 55%, #032719 100%);
+  background-size: auto, auto, auto, 28px 28px, auto;
+}
+
+.scene-pine-printed {
+  background-color: #063b23;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(255, 201, 74, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 86% 84%, rgba(8, 114, 45, 0.36) 0%, transparent 54%),
+    radial-gradient(rgba(255, 241, 210, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, #032719 0%, #063b23 48%, #042e1b 100%);
+  background-size: auto, auto, 32px 32px, auto;
+}
+
+.scene-crimson-digital {
+  background-color: #790a10;
+  background-image:
+    radial-gradient(circle at 50% 24%, rgba(255, 201, 74, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(197, 16, 25, 0.4) 0%, transparent 50%),
+    radial-gradient(rgba(255, 241, 210, 0.04) 1px, transparent 1px),
+    linear-gradient(175deg, #52060a 0%, #790a10 48%, #4b0509 100%);
+  background-size: auto, auto, 30px 30px, auto;
+}
+
+.scene-emerald-gifts {
+  background-color: #042c1b;
+  background-image:
+    radial-gradient(circle at 50% 10%, rgba(255, 201, 74, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 12% 85%, rgba(197, 16, 25, 0.16) 0%, transparent 45%),
+    radial-gradient(rgba(255, 241, 210, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, #042e1b 0%, #063b23 55%, #032719 100%);
+  background-size: auto, auto, 26px 26px, auto;
+}
+
+.scene-offer-crown {
+  background-color: #032719;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(255, 201, 74, 0.24) 0%, transparent 58%),
+    radial-gradient(circle at 10% 15%, rgba(197, 16, 25, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 90% 85%, rgba(8, 114, 45, 0.35) 0%, transparent 45%),
+    linear-gradient(180deg, #032719 0%, #063b23 50%, #021d12 100%);
+}
+
+/* Placa creme ilustrada estilo "Balança do Noel" */
+.christmas-plaque {
+  background: radial-gradient(circle at 50% 25%, #fffaf0 0%, #fff1d2 78%, #f8e1b4 100%);
+  box-shadow:
+    0 4px 0 #c79a4b,
+    0 18px 40px -12px rgba(0, 0, 0, 0.55),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.christmas-plaque-dashed {
+  border: 2px dashed rgba(188, 118, 13, 0.45);
+}
+
+.cream-card {
+  background: linear-gradient(180deg, #fffaf0 0%, #fff1d2 100%);
+  color: #032719;
+  box-shadow:
+    0 2px 0 rgba(188, 118, 13, 0.45),
+    0 16px 36px -14px rgba(0, 0, 0, 0.5);
+}
 
 .candy-cane-strip {
   background-image: repeating-linear-gradient(
     -45deg,
-    #9e1d24 0px,
-    #9e1d24 8px,
-    #faf4e4 8px,
-    #faf4e4 16px
+    #c51019 0px,
+    #c51019 9px,
+    #fff1d2 9px,
+    #fff1d2 18px
   );
-}
-
-.candy-cane-border {
-  padding: 5px;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #9e1d24 0px,
-    #9e1d24 7px,
-    #faf4e4 7px,
-    #faf4e4 14px
-  );
-}
-
-.paper-card {
-  background-color: var(--cream-50);
-  box-shadow:
-    0 1px 2px rgba(11, 43, 29, 0.08),
-    0 12px 32px -12px rgba(11, 43, 29, 0.16);
-}
-
-.hero-surface {
-  background-color: var(--pine-900);
-  background-image:
-    radial-gradient(circle at 80% 18%, rgba(223, 180, 87, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 18% 85%, rgba(26, 77, 54, 0.72) 0%, transparent 55%),
-    linear-gradient(165deg, #092217 0%, #0e3423 58%, #0a2519 100%);
-}
-
-.mint-paper-section {
-  background-color: var(--mint-100);
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(243, 215, 146, 0.24) 0%, transparent 45%),
-    radial-gradient(circle at 85% 85%, rgba(217, 231, 213, 0.85) 0%, transparent 55%);
 }
 
 /* ==========================================================================
-   Interações tátil-nativas e movimento respeitoso (Emil Design Eng)
+   Tipografia 3D Natalina — ChristmasTitle
    ========================================================================== */
 
-.pressable {
+.christmas-title-font {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.christmas-word {
+  display: inline-block;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 5px #fff1d2;
+}
+
+@media (min-width: 640px) {
+  .christmas-word {
+    -webkit-text-stroke: 7px #fff1d2;
+  }
+}
+
+.christmas-word-green {
+  color: #08722d;
+  text-shadow:
+    0 3px 0 #032719,
+    0 7px 14px rgba(0, 0, 0, 0.28);
+}
+
+.christmas-word-red {
+  color: #c51019;
+  text-shadow:
+    0 3px 0 #5b0509,
+    0 7px 14px rgba(0, 0, 0, 0.28);
+}
+
+.christmas-word-gold {
+  color: #ffc94a;
+  -webkit-text-stroke: 5px #032719;
+  text-shadow:
+    0 3px 0 #02160e,
+    0 7px 14px rgba(0, 0, 0, 0.38);
+}
+
+@media (min-width: 640px) {
+  .christmas-word-gold {
+    -webkit-text-stroke: 7px #032719;
+  }
+}
+
+/* ==========================================================================
+   Botões de Compra com Efeito Push Físico
+   ========================================================================== */
+
+.push-buy-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffde7a 0%, #ffc94a 52%, #e6a322 100%);
+  color: #032719;
+  border: 1.5px solid #ffe9a3;
+  box-shadow:
+    0 5px 0 #8c5203,
+    0 12px 24px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
   transition:
     transform 150ms var(--ease-out),
-    background-color 160ms ease,
-    border-color 160ms ease,
-    opacity 160ms ease;
+    box-shadow 150ms var(--ease-out),
+    filter 150ms ease;
+}
+
+.push-buy-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%);
+  pointer-events: none;
+  animation: btn-sheen 6.5s ease-in-out infinite;
+}
+
+.push-buy-btn-pulse {
+  animation: btn-gentle-pulse 5.5s ease-in-out infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .push-buy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 7px 0 #8c5203,
+      0 16px 28px -6px rgba(0, 0, 0, 0.6),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+    filter: brightness(1.03);
+  }
+}
+
+.push-buy-btn:active {
+  transform: translateY(4px) scale(0.98) !important;
+  box-shadow:
+    0 1px 0 #8c5203,
+    0 4px 10px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+@keyframes btn-sheen {
+  0%,
+  72% {
+    transform: translateX(-160%);
+  }
+  88% {
+    transform: translateX(320%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes btn-gentle-pulse {
+  0%,
+  82%,
+  100% {
+    transform: scale(1);
+  }
+  90% {
+    transform: scale(1.015);
+  }
+}
+
+.pressable {
+  transition: transform 150ms var(--ease-out), opacity 160ms ease;
 }
 
 .pressable:active {
@@ -170,27 +322,107 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cta-primary:hover {
-    background-color: #b7242c;
-    transform: translateY(-1px);
+  .card-tilt-hover {
+    transition: transform 220ms var(--ease-out);
   }
-
-  .cta-gold:hover {
-    background-color: #ecc66e;
-    transform: translateY(-1px);
-  }
-
-  .card-lift {
-    transition: transform 200ms var(--ease-out), border-color 180ms ease;
-  }
-
-  .card-lift:hover {
-    transform: translateY(-2px);
-    border-color: rgba(11, 43, 29, 0.28);
+  .card-tilt-hover:hover {
+    transform: translateY(-4px) rotate(0deg);
   }
 }
 
-/* Entrada sutil por scroll (GPU transform + opacity apenas) */
+/* ==========================================================================
+   Luzes Natalinas, Estrelas, Flocos e Marquee Contínuo
+   ========================================================================== */
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(8px, 160px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: gentle-float 5.2s ease-in-out infinite;
+}
+
+.animate-snow {
+  animation: snow-fall 7s linear infinite;
+}
+
+@keyframes marquee-linear {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-linear var(--marquee-duration, 38s) linear infinite;
+}
+
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+/* Entrada sutil por scroll */
 .reveal-card {
   opacity: 0;
   transform: translateY(12px);
@@ -204,7 +436,7 @@
   transform: translateY(0);
 }
 
-/* Modal / Lightbox com saída mais rápida que a entrada */
+/* Modal / Lightbox */
 .modal-backdrop {
   opacity: 0;
   transition: opacity 160ms var(--ease-out);
@@ -229,7 +461,7 @@
   transition-duration: 220ms;
 }
 
-/* Acordeão acessível com animação suave sem jumps bruscos */
+/* Acordeão FAQ */
 .accordion-content {
   display: grid;
   grid-template-rows: 0fr;
@@ -244,7 +476,7 @@
   overflow: hidden;
 }
 
-/* Barra fixa mobile — GPU transform/opacity apenas */
+/* Barra fixa mobile */
 .sticky-buy-bar {
   transform: translateY(110%);
   opacity: 0;
@@ -266,23 +498,25 @@
     visibility 0s linear 0s;
 }
 
-/* Galeria horizontal com scroll-snap nativo */
-.snap-gallery {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  touch-action: pan-y;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
+/* Galeria horizontal com swipe mobile (respeita md:grid no desktop) */
+@layer components {
+  .snap-gallery {
+    display: flex;
+    gap: 0.875rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    touch-action: pan-y;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
 
-.snap-gallery::-webkit-scrollbar {
-  display: none;
-}
+  .snap-gallery::-webkit-scrollbar {
+    display: none;
+  }
 
-.snap-slide {
-  scroll-snap-align: start;
+  .snap-slide {
+    scroll-snap-align: start;
+  }
 }
 
 .tabular-nums {
@@ -292,6 +526,15 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .push-buy-btn::after,
+  .push-buy-btn-pulse,
+  .animate-twinkle,
+  .animate-float,
+  .animate-snow,
+  .marquee-track {
+    animation: none !important;
   }
 
   .reveal-card {
@@ -314,8 +557,9 @@
     transition: opacity 160ms ease;
   }
 
-  .pressable:active {
-    transform: none;
+  .pressable:active,
+  .push-buy-btn:active {
+    transform: none !important;
   }
 
   .accordion-content {

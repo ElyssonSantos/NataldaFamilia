@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FAQ_ITEMS } from '../data/salesPageData';
-import { ChevronIcon } from './Ornaments';
+import { ChristmasTitle } from './ChristmasTitle';
+import { ChevronIcon, SectionGarlandDivider } from './Ornaments';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
@@ -10,18 +11,26 @@ export function FaqSection() {
   };
 
   return (
-    <section id="duvidas" className="bg-[#FAF4E4] py-12 sm:py-16">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="duvidas"
+      className="scene-emerald-gifts relative overflow-hidden pb-12 text-[#FFF1D2] sm:pb-16"
+    >
+      <SectionGarlandDivider tone="pine" />
+
+      <div className="relative z-10 mx-auto max-w-3xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <div className="text-center">
-          <span className="inline-block text-[0.875rem] font-bold tracking-wider uppercase text-[#9E1D24]">
-            Dúvidas frequentes
-          </span>
-          <h2 className="font-display mt-2 text-[1.75rem] leading-[1.15] font-bold text-[#0B2B1D] sm:text-[2.25rem]">
-            Perguntas antes de comprar
-          </h2>
+          <ChristmasTitle
+            as="h2"
+            size="compact"
+            surface="plaque"
+            segments={[
+              { text: 'Perguntas', tone: 'green' },
+              { text: 'frequentes', tone: 'red' },
+            ]}
+          />
         </div>
 
-        <div className="mt-8 divide-y divide-[#0B2B1D]/12 overflow-hidden rounded-2xl border border-[#0B2B1D]/14 bg-[#FFFDF8] shadow-sm">
+        <div className="cream-card mt-8 divide-y divide-[#063B23]/15 overflow-hidden rounded-3xl border-2 border-[#FFC94A]/70">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `${item.id}-panel`;
@@ -36,12 +45,12 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleItem(item.id)}
-                    className="pressable flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-[1.0625rem] font-bold leading-snug text-[#0B2B1D] sm:px-6"
+                    className="pressable flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left font-['Baloo_2'] text-[1.125rem] font-extrabold leading-snug text-[#063B23] sm:px-6"
                   >
                     <span>{item.question}</span>
                     <ChevronIcon
                       className={[
-                        'shrink-0 text-[#9E1D24] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
+                        'shrink-0 text-[#C51019] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
                         isOpen ? 'rotate-180' : 'rotate-0',
                       ].join(' ')}
                     />
@@ -56,7 +65,7 @@ export function FaqSection() {
                   className="accordion-content"
                 >
                   <div className="accordion-inner">
-                    <p className="px-5 pb-5 text-[1rem] leading-relaxed text-[#2B4537] sm:px-6">
+                    <p className="px-5 pb-5 text-[1rem] leading-relaxed text-[#032719]/90 sm:px-6">
                       {item.answer}
                     </p>
                   </div>

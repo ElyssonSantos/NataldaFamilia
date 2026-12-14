@@ -1,22 +1,22 @@
 import React from 'react';
 import { offerConfig } from '../config/offer';
-import { buildCheckoutHref } from '../lib/checkout';
+import { buildCheckoutHref, trackInitiateCheckout } from '../lib/checkout';
 import { ArrowRightIcon } from './Ornaments';
 
 interface BuyButtonProps {
-  label?: string;
-  variant?: 'crimson' | 'gold';
+  label: string;
   fullWidth?: boolean;
+  pulse?: boolean;
   className?: string;
-  buttonRef?: React.Ref<HTMLAnchorElement>;
+  buttonRef?: React.Ref<HTMLAnchorElement & HTMLButtonElement>;
   onUnconfiguredClick?: () => void;
   id?: string;
 }
 
 export function BuyButton({
-  label = `Comprar agora — ${offerConfig.price.formatted}`,
-  variant = 'crimson',
+  label,
   fullWidth = false,
+  pulse = true,
   className = '',
   buttonRef,
   onUnconfiguredClick,
@@ -25,44 +25,43 @@ export function BuyButton({
   const search = typeof window !== 'undefined' ? window.location.search : '';
   const { isConfigured, href } = buildCheckoutHref(offerConfig.checkoutUrl, search);
 
-  const variantClasses =
-    variant === 'gold'
-      ? 'bg-[#E5BD64] text-[#092217] cta-gold shadow-[0_8px_24px_-8px_rgba(229,189,100,0.55)]'
-      : 'bg-[#9E1D24] text-[#FFFDF8] cta-primary shadow-[0_10px_26px_-8px_rgba(158,29,36,0.55)]';
+  const sharedClasses = [
+    'push-buy-btn no-select-control inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-center text-[0.95rem] font-extrabold tracking-[0.02em] uppercase tabular-nums sm:text-[1rem]',
+    pulse ? 'push-buy-btn-pulse' : '',
+    fullWidth ? 'w-full' : 'w-full sm:w-auto',
+    className,
+  ].join(' ');
 
-  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isConfigured) return;
+  // Quando o checkout da Cakto está configurado, abre diretamente o link externo
+  // preservando todas as UTMs, parâmetros de campanha e disparando o evento do Pixel.
+  if (isConfigured && href) {
+    return (
+      <a
+        ref={buttonRef as React.Ref<HTMLAnchorElement>}
+        id={id}
+        href={href}
+        data-checkout-configured="true"
+        onClick={() => trackInitiateCheckout(offerConfig.productName, offerConfig.price.amount)}
+        className={sharedClasses}
+      >
+        <span>{label}</span>
+        <ArrowRightIcon className="shrink-0" />
+      </a>
+    );
+  }
 
-    // Sem link configurado na Cakto: mantém a prévia navegável até a oferta final
-    // e avisa no ambiente de desenvolvimento, sem redirecionar a links inventados.
-    event.preventDefault();
-    const target = document.getElementById('oferta-final');
-    if (target) {
-      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({
-        behavior: reduceMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
-    onUnconfiguredClick?.();
-  };
-
+  // Sem URL configurada ainda: nunca aponta para #oferta-final nem URL fictícia.
   return (
-    <a
-      ref={buttonRef}
+    <button
+      ref={buttonRef as React.Ref<HTMLButtonElement>}
       id={id}
-      href={href}
-      onClick={handleClick}
-      data-checkout-configured={isConfigured ? 'true' : 'false'}
-      className={[
-        'pressable no-select-control inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-center text-[1rem] font-bold tracking-[-0.01em] tabular-nums',
-        variantClasses,
-        fullWidth ? 'w-full' : 'w-full sm:w-auto',
-        className,
-      ].join(' ')}
+      type="button"
+      data-checkout-configured="false"
+      onClick={() => onUnconfiguredClick?.()}
+      className={sharedClasses}
     >
       <span>{label}</span>
       <ArrowRightIcon className="shrink-0" />
-    </a>
+    </button>
   );
 }

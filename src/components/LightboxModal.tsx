@@ -124,17 +124,17 @@ export function LightboxModal({
         data-state={state}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="modal-panel relative flex max-h-[90svh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#DFB457]/35 bg-[#FFFDF8] shadow-2xl"
+        className="modal-panel relative flex max-h-[90svh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border-2 border-[#FFC94A]/70 bg-[#FFF1D2] shadow-2xl"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-[#0B2B1D]/10 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-b border-[#063B23]/15 px-4 py-3">
           <div className="min-w-0">
             {current.title && (
-              <span className="block truncate font-display text-[1.0625rem] font-bold text-[#0B2B1D]">
+              <span className="block truncate font-['Baloo_2'] text-[1.125rem] font-extrabold text-[#063B23]">
                 {current.title}
               </span>
             )}
             {hasMultiple && (
-              <span className="block text-[0.875rem] font-medium text-[#2B4537] tabular-nums">
+              <span className="block text-[0.875rem] font-semibold text-[#032719]/80 tabular-nums">
                 {renderedIndex + 1} de {slides.length}
               </span>
             )}
@@ -144,13 +144,13 @@ export function LightboxModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar visualização ampliada"
-            className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0B2B1D]/15 bg-[#FAF4E4] text-[#0B2B1D]"
+            className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#063B23]/20 bg-white text-[#063B23]"
           >
             <CloseIcon />
           </button>
         </div>
 
-        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto overscroll-contain bg-[#FAF4E4] p-3 sm:p-5">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto overscroll-contain bg-[#032719]/10 p-3 sm:p-5">
           <img
             src={current.src}
             alt={current.alt}
@@ -161,8 +161,8 @@ export function LightboxModal({
         </div>
 
         {(current.caption || hasMultiple) && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#0B2B1D]/10 bg-[#FFFDF8] px-4 py-3">
-            <p className="min-w-0 flex-1 text-[1rem] leading-snug text-[#2B4537]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#063B23]/15 bg-[#FFF1D2] px-4 py-3">
+            <p className="min-w-0 flex-1 text-[1rem] leading-snug text-[#032719]">
               {current.caption ?? current.alt}
             </p>
             {hasMultiple && (
@@ -171,7 +171,7 @@ export function LightboxModal({
                   type="button"
                   onClick={goPrev}
                   aria-label="Item anterior"
-                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#0B2B1D]/15 bg-[#FAF4E4] text-[#0B2B1D]"
+                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#063B23]/20 bg-white text-[#063B23]"
                 >
                   <ChevronIcon className="rotate-90" />
                 </button>
@@ -179,7 +179,7 @@ export function LightboxModal({
                   type="button"
                   onClick={goNext}
                   aria-label="Próximo item"
-                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#0B2B1D]/15 bg-[#FAF4E4] text-[#0B2B1D]"
+                  className="pressable inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#063B23]/20 bg-white text-[#063B23]"
                 >
                   <ChevronIcon className="-rotate-90" />
                 </button>

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { VideoPreviewAsset } from '../data/salesPageData';
 import { PauseIcon, PlayIcon } from './Ornaments';
 
@@ -13,10 +13,33 @@ export function VideoPreviewCard({
   className = '',
   compact = false,
 }: VideoPreviewCardProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasActivated, setHasActivated] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  // Pausa o vídeo automaticamente ao sair da área visível (economia de bateria/CPU em celulares)
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !hasActivated || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry && !entry.isIntersecting && videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
+          setIsPlaying(false);
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [hasActivated]);
 
   const togglePlayback = async () => {
     if (hasError) return;
@@ -51,16 +74,16 @@ export function VideoPreviewCard({
 
   return (
     <div
+      ref={containerRef}
       className={[
-        'paper-card flex flex-col overflow-hidden rounded-2xl border border-[#0B2B1D]/12',
+        'cream-card flex flex-col overflow-hidden rounded-2xl border-2 border-[#FFC94A]/45',
         className,
       ].join(' ')}
     >
       <div
-        className="relative w-full overflow-hidden bg-[#0B2B1D]/8"
+        className="relative w-full overflow-hidden bg-[#032719]"
         style={{ aspectRatio: `${asset.width} / ${asset.height}` }}
       >
-        {/* Imagem estática sempre disponível mesmo antes do toque ou se o vídeo falhar */}
         <img
           src={asset.posterSrc}
           alt={asset.alt}
@@ -81,7 +104,7 @@ export function VideoPreviewCard({
             playsInline
             muted
             loop
-            preload="metadata"
+            preload="none"
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             onError={() => {
@@ -98,32 +121,32 @@ export function VideoPreviewCard({
             onClick={togglePlayback}
             aria-label={
               isPlaying
-                ? `Pausar demonstração: ${asset.title}`
-                : `Reproduzir demonstração: ${asset.title}`
+                ? `Pausar vídeo: ${asset.title}`
+                : `Assistir vídeo: ${asset.title}`
             }
             className={[
-              'pressable absolute inset-0 flex h-full w-full flex-col justify-end bg-gradient-to-t from-[#071E14]/70 via-transparent to-transparent p-3 text-left transition-opacity duration-200',
+              'pressable absolute inset-0 flex h-full w-full flex-col justify-end bg-gradient-to-t from-[#032719]/80 via-transparent to-transparent p-3 text-left transition-opacity duration-200',
               isPlaying ? 'opacity-0 hover:opacity-100 focus-visible:opacity-100' : 'opacity-100',
             ].join(' ')}
           >
-            <span className="inline-flex min-h-[44px] w-fit items-center gap-2 whitespace-nowrap rounded-full border border-[#FFFDF8]/30 bg-[#092217]/90 px-3.5 py-2 text-[0.875rem] font-semibold text-[#FFFDF8] shadow-lg backdrop-blur-xs">
+            <span className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-full border border-[#FFC94A]/70 bg-[#032719]/92 px-3 py-1.5 text-[0.8125rem] font-bold text-[#FFF1D2] shadow-lg backdrop-blur-xs sm:px-3.5 sm:text-[0.875rem]">
               {isPlaying ? <PauseIcon /> : <PlayIcon />}
-              <span>{isPlaying ? 'Pausar vídeo' : asset.durationHint}</span>
+              <span className="truncate">{isPlaying ? 'Pausar' : asset.durationHint}</span>
             </span>
           </button>
         ) : (
-          <div className="pointer-events-none absolute inset-x-3 bottom-3 rounded-xl bg-[#092217]/88 px-3 py-2 text-[0.875rem] font-medium text-[#FAF4E4]">
-            Prévia estática do material disponível
+          <div className="pointer-events-none absolute inset-x-3 bottom-3 rounded-xl bg-[#032719]/90 px-3 py-2 text-[0.875rem] font-semibold text-[#FFF1D2]">
+            Prévia disponível acima
           </div>
         )}
       </div>
 
       {!compact && (
         <div className="flex flex-1 flex-col gap-1.5 p-4">
-          <h3 className="font-display text-[1.125rem] font-bold leading-snug text-[#0B2B1D]">
+          <h3 className="font-['Baloo_2'] text-[1.15rem] font-extrabold leading-snug text-[#063B23]">
             {asset.title}
           </h3>
-          <p className="text-[1rem] leading-relaxed text-[#2B4537]">{asset.description}</p>
+          <p className="text-[1rem] leading-relaxed text-[#032719]/85">{asset.description}</p>
         </div>
       )}
     </div>

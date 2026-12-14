@@ -1,0 +1,2 @@
+# Coloque nesta pasta (/public/images/depoimentos/) os prints autorizados de depoimentos (com dados pessoais e telefones ocultos)
+# e cadastre-os em src/config/offer.ts usando o caminho '/images/depoimentos/nome-do-arquivo.webp'.
