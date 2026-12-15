@@ -87,7 +87,9 @@ export function buildCheckoutHref(
 export function trackInitiateCheckout(productName: string, amount: number) {
   if (typeof window === 'undefined') return;
   try {
-    window.fbq?.('track', 'InitiateCheckout', {
+    // ClickCheckout (custom event): mede o clique no botão de compra.
+    // O InitiateCheckout oficial é o nativo da Cakto, disparado ao carregar o checkout.
+    window.fbq?.('trackCustom', 'ClickCheckout', {
       content_name: productName,
       currency: 'BRL',
       value: amount,
