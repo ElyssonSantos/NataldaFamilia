@@ -31,12 +31,10 @@ export function FinalOfferSection({
             size="section"
             surface="plaque"
             segments={[
-              { text: 'Leve toda', tone: 'green' },
-              { text: 'a diversão', tone: 'red' },
-              { text: 'para o seu', tone: 'green' },
-              { text: 'Natal!', tone: 'red' },
+              { text: 'Natal da Família Completo — R$ 19,90 no total', tone: 'green' },
             ]}
           />
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-[#FFF1D2]">98 jogos e brincadeiras para imprimir + 5 jogos digitais para a TV. R$ 18,91 + R$ 0,99 de taxa da plataforma. Entrega por e-mail, logo após a confirmação do pagamento, com garantia de 7 dias.</p>
         </div>
 
         {/* Caixa de presente natalina com moldura dourada e laço */}
