@@ -38,7 +38,7 @@ export const HERO_COPY = {
   ctaLabel: 'QUERO GARANTIR MEU KIT DE NATAL',
   secondaryLabel: 'Ver os jogos',
   microcopy:
-    'Pagamento único • Receba por e-mail após a confirmação • Garantia de 7 dias',
+    'Imprima só os favoritos • Pix ou cartão • Receba por e-mail • Garantia de 7 dias',
 };
 
 export const PRINTED_GAMES_COPY = {
@@ -209,13 +209,19 @@ export const FAQ_ITEMS: FaqEntry[] = [
     id: 'faq-o-que-vem',
     question: 'O que vem exatamente no kit?',
     answer:
-      'São mais de 90 jogos para imprimir em A4 (97 arquivos de jogos, incluindo o Bingo Natalino com 12 cartelas e 24 fichas de sorteio, a Memória de Natal com 12 pares/24 cartas, o Quiz de Natal impresso e o Desafio de Um Minuto), os 5 jogos digitais para celular e TV acessados pelo QR Code, 40 desenhos para colorir e a cabine de fotos com 24 peças (16 plaquinhas com frases + 8 acessórios para posar). Só Bingo e Memória já somam 60 peças para recortar: 12 cartelas, 24 fichas de sorteio e 24 cartas da memória.',
+      'São 98 jogos e brincadeiras para imprimir em A4 (incluindo o Bingo Natalino com 12 cartelas e 24 fichas de sorteio, a Memória de Natal com 12 pares/24 cartas, o Quiz de Natal impresso e o Desafio de Um Minuto), os 5 jogos digitais para celular e TV acessados pelo QR Code, 40 desenhos para colorir e a cabine de fotos com 24 peças (16 plaquinhas com frases + 8 acessórios para posar). Só Bingo e Memória já somam 60 peças para recortar: 12 cartelas, 24 fichas de sorteio e 24 cartas da memória.',
   },
   {
     id: 'faq-impressao',
     question: 'Preciso imprimir todas as páginas do material?',
     answer:
       'Não! Você escolhe e imprime somente os jogos, desenhos e plaquinhas que quiser usar na sua ceia, quantas cópias precisar.',
+  },
+  {
+    id: 'faq-sem-impressora',
+    question: 'Não tenho impressora em casa. Consigo usar o kit?',
+    answer:
+      'Consegue. Você imprime só os jogos que escolher — dá para imprimir em qualquer papelaria ou gráfica rápida em folha A4, e os 5 jogos digitais (Quiz, Bingo, Adivinhe o Filme, Duelo de Memória e Desafio de Um Minuto) funcionam direto no celular ou na TV pelo QR Code, sem imprimir nada.',
   },
   {
     id: 'faq-celular-tv',

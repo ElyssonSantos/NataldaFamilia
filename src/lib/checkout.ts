@@ -92,7 +92,9 @@ export function trackInitiateCheckout(productName: string, amount: number) {
     window.fbq?.('trackCustom', 'ClickCheckout', {
       content_name: productName,
       currency: 'BRL',
-      value: amount,
+      // Valor do produto (R$ 18,91), igual ao InitiateCheckout da Cakto.
+      // O total exibido ao comprador continua R$ 19,90 (com a taxa da plataforma).
+      value: 18.91,
     });
     window.dataLayer?.push({
       event: 'begin_checkout',

@@ -104,7 +104,8 @@ export function FinalOfferSection({
                   </div>
 
                   <p className="mt-3 text-[1rem] font-medium text-[#FFF1D2]/90">
-                    Receba por e-mail após a confirmação do pagamento.
+                    Pix ou cartão • Receba por e-mail após a confirmação do
+                    pagamento.
                   </p>
 
                   <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-[#FFC94A]/45 bg-[#032719]/80 px-3.5 py-1.5 text-[0.9375rem] font-bold text-[#FFE7A3]">

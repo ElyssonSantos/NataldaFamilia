@@ -11,6 +11,7 @@ import { HowToReceiveSection } from './components/HowToReceiveSection';
 import { LightboxModal, type LightboxSlide } from './components/LightboxModal';
 import { PrintedGamesSection } from './components/PrintedGamesSection';
 import { StickyMobileBar } from './components/StickyMobileBar';
+import { ExitPopup } from './components/ExitPopup';
 export function App() {
   const heroCtaRef = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
   const finalCtaRef = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
@@ -103,6 +104,13 @@ export function App() {
 
     window.fbq('init', pixelId);
     window.fbq('track', 'PageView');
+    window.fbq('track', 'ViewContent', {
+      content_ids: ['fjh4kgc'],
+      content_name: 'Natal da Família Completo',
+      content_type: 'product',
+      currency: 'BRL',
+      value: 18.91,
+    });
   }, []);
 
   const handleOpenLightbox = useCallback(
@@ -192,6 +200,8 @@ export function App() {
           <code className="text-[#FFC94A]">VITE_CAKTO_CHECKOUT_URL</code>.
         </div>
       )}
+
+      <ExitPopup onUnconfiguredClick={handleUnconfiguredClick} />
 
       <LightboxModal
         slides={lightboxState.slides}
