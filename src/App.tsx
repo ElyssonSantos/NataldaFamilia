@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { offerConfig, type TestimonialItem } from './config/offer';
+import { offerConfig } from './config/offer';
 import { buildCheckoutHref } from './lib/checkout';
 import { BonusSection } from './components/BonusSection';
 import { DigitalGamesSection } from './components/DigitalGamesSection';
@@ -11,40 +11,6 @@ import { HowToReceiveSection } from './components/HowToReceiveSection';
 import { LightboxModal, type LightboxSlide } from './components/LightboxModal';
 import { PrintedGamesSection } from './components/PrintedGamesSection';
 import { StickyMobileBar } from './components/StickyMobileBar';
-import { TestimonialsCarousel } from './components/TestimonialsCarousel';
-
-const DEV_TESTIMONIALS_PREVIEW: TestimonialItem[] = [
-  {
-    image: '/natal-da-familia/bingo.webp',
-    alt: 'Exemplo de imagem cadastrada para testar o carrossel contínuo de depoimentos',
-    caption: 'Família jogando o Bingo Natalino depois da ceia',
-  },
-  {
-    image: '/natal-da-familia/cabine-plaquinhas.webp',
-    alt: 'Segundo exemplo de imagem para testar o loop contínuo e ampliação',
-    caption: 'Plaquinhas recortadas perto da árvore de Natal',
-  },
-  {
-    image: '/natal-da-familia/filme-pelos-emojis.webp',
-    alt: 'Terceiro exemplo de imagem para validar velocidade e arraste',
-    caption: 'Rodada de Adivinhe o Filme com as crianças e avós',
-  },
-];
-
-const DEV_TESTIMONIALS_WORST_CASE: TestimonialItem[] = [
-  {
-    image: '/natal-da-familia/cabine-plaquinhas.webp',
-    alt: 'Aleksandra Wiśniewska-Kowalczyk — print panorâmico com legenda longa para teste de quebra',
-    caption:
-      'Aleksandra Wiśniewska-Kowalczyk comentou: jogamos o Bingo Natalino e o Quiz da Ceia com 14 pessoas na sala depois da sobremesa.',
-  },
-  {
-    image: '/nao-existe-404.webp',
-    alt: 'Fallback acessível quando o print não carrega na rede',
-    caption: undefined,
-  },
-];
-
 export function App() {
   const heroCtaRef = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
   const finalCtaRef = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
@@ -63,18 +29,8 @@ export function App() {
     ariaLabel: 'Visualização ampliada',
   });
 
-  const isDev = import.meta.env.DEV;
   const search = typeof window !== 'undefined' ? window.location.search : '';
   const checkoutResolution = buildCheckoutHref(offerConfig.checkoutUrl, search);
-  const previewParam = isDev ? new URLSearchParams(search).get('preview_testimonials') : null;
-
-  const activeTestimonials =
-    previewParam === 'worst'
-      ? DEV_TESTIMONIALS_WORST_CASE
-      : previewParam === '1'
-        ? DEV_TESTIMONIALS_PREVIEW
-        : offerConfig.testimonials;
-
   useEffect(() => {
     const heroEl = heroCtaRef.current;
     const finalEl = finalCtaRef.current;
@@ -204,12 +160,6 @@ export function App() {
 
         {/* 4. Bônus */}
         <BonusSection onOpenLightbox={handleOpenLightbox} />
-
-        {/* 5. Depoimentos (oculto enquanto não houver arquivos reais) */}
-        <TestimonialsCarousel
-          items={activeTestimonials}
-          onOpenLightbox={handleOpenLightbox}
-        />
 
         {/* 6. Oferta completa */}
         <FinalOfferSection
